@@ -1,5 +1,4 @@
 x-app: &app
-  build: .
   image: ai-customer-support
   env_file: .env
   restart: unless-stopped
@@ -11,6 +10,7 @@ x-app: &app
 services:
   api:
     <<: *app
+    build: .
     ports:
       - "127.0.0.1:8080:8080"
 
